@@ -1,0 +1,893 @@
+
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Freecash - Get Paid for Testing Apps</title>
+      
+      <style>
+          :root {
+              --neon-green: #0FFF50;
+              --electric-purple: #9945FF;
+              --deep-space: #0B0E1F;
+              --midnight-blue: #151929;
+              --cyber-pink: #FF0080;
+              --cash-yellow: #FFD700;
+              --glass-white: rgba(255, 255, 255, 0.08);
+              --glass-border: rgba(255, 255, 255, 0.15);
+          }
+          
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+          
+          body {
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+              background: var(--deep-space);
+              color: white;
+              overflow-x: hidden;
+              position: relative;
+              min-height: 100vh;
+          }
+          
+          .bg-animation {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              z-index: -1;
+              background: 
+                  radial-gradient(circle at 20% 80%, var(--electric-purple) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, var(--cyber-pink) 0%, transparent 50%),
+                  radial-gradient(circle at 40% 40%, var(--neon-green) 0%, transparent 50%);
+              opacity: 0.15;
+              filter: blur(100px);
+              animation: floatingGradient 20s ease-in-out infinite;
+              will-change: transform;
+          }
+          
+          @keyframes floatingGradient {
+              0%, 100% { transform: translate(0, 0) rotate(0deg); }
+              33% { transform: translate(-20px, -20px) rotate(120deg); }
+              66% { transform: translate(20px, -10px) rotate(240deg); }
+          }
+          
+          .particle {
+              position: fixed;
+              pointer-events: none;
+              opacity: 0.4;
+              animation: float 15s infinite linear;
+              font-size: 20px;
+              z-index: 0;
+              will-change: transform;
+          }
+          
+          @keyframes float {
+              from { transform: translateY(100vh) rotate(0deg); }
+              to { transform: translateY(-100px) rotate(360deg); }
+          }
+          
+          .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 20px;
+              position: relative;
+              z-index: 1;
+          }
+          
+          .logo {
+              font-size: 32px;
+              font-weight: 900;
+              text-align: center;
+              margin: 20px 0 30px;
+              letter-spacing: 3px;
+              background: linear-gradient(135deg, var(--neon-green), var(--electric-purple));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              filter: drop-shadow(0 0 30px rgba(15, 255, 80, 0.3));
+          }
+          
+          .age-section {
+              text-align: center;
+              padding: 40px 20px;
+              animation: fadeInUp 0.8s ease-out;
+          }
+          
+          .age-question {
+              font-size: 42px;
+              font-weight: 800;
+              margin-bottom: 40px;
+              line-height: 1.2;
+          }
+          
+          .age-buttons {
+              display: flex;
+              gap: 20px;
+              justify-content: center;
+              flex-wrap: wrap;
+              margin-bottom: 50px;
+          }
+          
+          .age-btn {
+              position: relative;
+              padding: 24px 50px;
+              font-size: 20px;
+              font-weight: 700;
+              border: none;
+              border-radius: 16px;
+              cursor: pointer;
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+              text-transform: uppercase;
+              letter-spacing: 1px;
+              overflow: hidden;
+              min-width: 200px;
+          }
+          
+          .age-btn::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: -100%;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+              transition: left 0.5s ease;
+          }
+          
+          .age-btn:hover::before {
+              left: 100%;
+          }
+          
+          .under-21 {
+              background: linear-gradient(135deg, var(--cyber-pink), var(--electric-purple));
+              color: white;
+              box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+          }
+          
+          .over-21 {
+              background: linear-gradient(135deg, var(--neon-green), #00D9FF);
+              color: var(--deep-space);
+              box-shadow: 0 10px 30px rgba(15, 255, 80, 0.4);
+          }
+          
+          .age-btn:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+          }
+          
+          .age-btn:active {
+              transform: translateY(0);
+          }
+          
+          /* Reviews Section */
+          .reviews-section {
+              margin-top: 60px;
+              animation: fadeInUp 0.8s ease-out 0.3s both;
+          }
+          
+          .reviews-title {
+              font-size: 28px;
+              font-weight: 800;
+              text-align: center;
+              margin-bottom: 20px;
+              background: linear-gradient(135deg, #fff, rgba(255,255,255,0.8));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+          }
+          
+          .trustpilot-bar {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 12px;
+              background: var(--glass-white);
+              border: 1px solid var(--glass-border);
+              border-radius: 50px;
+              padding: 12px 28px;
+              margin: 0 auto 30px;
+              width: fit-content;
+              backdrop-filter: blur(20px);
+          }
+          
+          .trust-score {
+              font-weight: 700;
+              font-size: 16px;
+              color: var(--neon-green);
+          }
+          
+          .trust-divider {
+              color: rgba(255,255,255,0.3);
+          }
+          
+          .trust-count {
+              font-size: 14px;
+              opacity: 0.7;
+          }
+          
+          .trust-stars {
+              display: flex;
+              gap: 2px;
+              color: var(--neon-green);
+              font-size: 18px;
+          }
+          
+          .reviews-grid {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 16px;
+              margin-bottom: 40px;
+          }
+          
+          .review-card {
+              background: var(--glass-white);
+              border: 1px solid var(--glass-border);
+              border-radius: 16px;
+              padding: 20px;
+              backdrop-filter: blur(20px);
+              transition: all 0.3s ease;
+          }
+          
+          .review-card:hover {
+              transform: translateY(-4px);
+              box-shadow: 0 15px 30px rgba(15, 255, 80, 0.15);
+              border-color: var(--neon-green);
+          }
+          
+          .review-stars {
+              display: flex;
+              justify-content: center;
+              gap: 2px;
+              color: var(--cash-yellow);
+              font-size: 16px;
+              margin-bottom: 12px;
+          }
+          
+          .review-quote {
+              font-size: 14px;
+              line-height: 1.5;
+              margin-bottom: 12px;
+              opacity: 0.9;
+          }
+          
+          .review-author {
+              font-size: 13px;
+              opacity: 0.6;
+              font-weight: 500;
+          }
+          
+          .trust-badge {
+              text-align: center;
+              animation: fadeInUp 0.8s ease-out 0.5s both;
+          }
+          
+          .trust-text {
+              font-size: 14px;
+              opacity: 0.6;
+              margin-bottom: 12px;
+          }
+          
+          .trustpilot {
+              display: inline-flex;
+              align-items: center;
+              gap: 12px;
+              background: var(--glass-white);
+              border: 1px solid var(--glass-border);
+              border-radius: 12px;
+              padding: 12px 24px;
+              backdrop-filter: blur(20px);
+          }
+          
+          .stars {
+              display: flex;
+              gap: 4px;
+              color: var(--neon-green);
+              font-size: 20px;
+          }
+          
+          .main-content {
+              display: none;
+              animation: fadeInUp 0.6s ease-out;
+          }
+          
+          .hero {
+              text-align: center;
+              padding: 40px 20px 30px;
+          }
+          
+          .hero-title {
+              font-size: 48px;
+              font-weight: 900;
+              line-height: 1.1;
+              margin-bottom: 20px;
+              letter-spacing: -1px;
+          }
+          
+          .hero-title .highlight {
+              background: linear-gradient(135deg, var(--neon-green), var(--cash-yellow));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              display: inline-block;
+          }
+          
+          .hero-subtitle {
+              font-size: 20px;
+              opacity: 0.8;
+              margin-bottom: 30px;
+              max-width: 600px;
+              margin-left: auto;
+              margin-right: auto;
+          }
+          
+          .earnings-badge {
+              display: inline-flex;
+              align-items: center;
+              gap: 12px;
+              background: var(--glass-white);
+              border: 2px solid var(--neon-green);
+              border-radius: 60px;
+              padding: 16px 32px;
+              font-size: 18px;
+              backdrop-filter: blur(20px);
+              margin-bottom: 40px;
+          }
+          
+          .earnings-badge strong {
+              color: var(--cash-yellow);
+              font-size: 24px;
+              font-weight: 800;
+          }
+          
+          .benefits {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+              gap: 20px;
+              margin: 40px 0;
+          }
+          
+          .benefit-card {
+              background: var(--glass-white);
+              border: 1px solid var(--glass-border);
+              border-radius: 20px;
+              padding: 30px 24px;
+              backdrop-filter: blur(20px);
+              transition: all 0.3s ease;
+          }
+          
+          .benefit-card:hover {
+              transform: translateY(-5px);
+              border-color: var(--neon-green);
+              box-shadow: 0 20px 40px rgba(15, 255, 80, 0.15);
+          }
+          
+          .benefit-icon {
+              font-size: 36px;
+              margin-bottom: 16px;
+              display: block;
+          }
+          
+          .benefit-title {
+              font-size: 20px;
+              font-weight: 700;
+              margin-bottom: 8px;
+          }
+          
+          .benefit-desc {
+              font-size: 15px;
+              opacity: 0.7;
+              line-height: 1.6;
+          }
+          
+          .how-it-works {
+              margin: 60px 0;
+          }
+          
+          .section-title {
+              font-size: 36px;
+              font-weight: 800;
+              text-align: center;
+              margin-bottom: 40px;
+              letter-spacing: -0.5px;
+          }
+          
+          .steps {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 20px;
+          }
+          
+          .step {
+              position: relative;
+              background: var(--glass-white);
+              border: 2px solid transparent;
+              border-radius: 24px;
+              padding: 32px 24px;
+              backdrop-filter: blur(20px);
+              transition: all 0.4s ease;
+              overflow: hidden;
+          }
+          
+          .step::before {
+              content: '';
+              position: absolute;
+              top: -2px;
+              left: -2px;
+              right: -2px;
+              bottom: -2px;
+              background: linear-gradient(135deg, var(--neon-green), var(--electric-purple));
+              border-radius: 24px;
+              z-index: -1;
+              opacity: 0;
+              transition: opacity 0.4s ease;
+          }
+          
+          .step:hover::before {
+              opacity: 1;
+          }
+          
+          .step:hover {
+              transform: translateY(-8px);
+          }
+          
+          .step-number {
+              font-size: 48px;
+              font-weight: 900;
+              background: linear-gradient(135deg, var(--neon-green), var(--electric-purple));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              margin-bottom: 12px;
+              line-height: 1;
+          }
+          
+          .step-title {
+              font-size: 20px;
+              font-weight: 700;
+              margin-bottom: 8px;
+          }
+          
+          .step-desc {
+              font-size: 15px;
+              opacity: 0.7;
+              line-height: 1.6;
+          }
+          
+          .cta-section {
+              text-align: center;
+              padding: 60px 20px;
+          }
+          
+          .cta-button {
+              display: inline-block;
+              padding: 24px 60px;
+              font-size: 20px;
+              font-weight: 800;
+              text-decoration: none;
+              border-radius: 16px;
+              position: relative;
+              overflow: hidden;
+              text-transform: uppercase;
+              letter-spacing: 1.5px;
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+              border: none;
+              cursor: pointer;
+              background: linear-gradient(135deg, var(--neon-green), var(--cash-yellow));
+              color: var(--deep-space);
+              box-shadow: 0 20px 60px rgba(15, 255, 80, 0.4);
+          }
+          
+          .cta-button::after {
+              content: '';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              width: 0;
+              height: 0;
+              border-radius: 50%;
+              background: rgba(255, 255, 255, 0.4);
+              transform: translate(-50%, -50%);
+              transition: width 0.6s ease, height 0.6s ease;
+          }
+          
+          .cta-button:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 25px 70px rgba(15, 255, 80, 0.5);
+          }
+          
+          .cta-button:hover::after {
+              width: 500px;
+              height: 500px;
+          }
+          
+          .cta-button:active {
+              transform: translateY(0);
+          }
+          
+          .cta-under-21 {
+              background: linear-gradient(135deg, var(--cyber-pink), var(--electric-purple));
+              color: white;
+              box-shadow: 0 20px 60px rgba(255, 0, 128, 0.4);
+          }
+          
+          .cta-under-21:hover {
+              box-shadow: 0 25px 70px rgba(255, 0, 128, 0.5);
+          }
+          
+          .social-proof {
+              margin-top: 40px;
+              text-align: center;
+          }
+          
+          .proof-stats {
+              display: flex;
+              gap: 40px;
+              justify-content: center;
+              flex-wrap: wrap;
+          }
+          
+          .stat {
+              text-align: center;
+          }
+          
+          .stat-number {
+              font-size: 32px;
+              font-weight: 900;
+              color: var(--neon-green);
+              display: block;
+          }
+          
+          .stat-label {
+              font-size: 14px;
+              opacity: 0.6;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+          }
+          
+          @keyframes fadeInUp {
+              from {
+                  opacity: 0;
+                  transform: translateY(30px);
+              }
+              to {
+                  opacity: 1;
+                  transform: translateY(0);
+              }
+          }
+          
+          @media (max-width: 768px) {
+              .container {
+                  padding: 15px;
+              }
+              
+              .logo {
+                  font-size: 24px;
+                  margin: 15px 0 20px;
+              }
+              
+              .age-question {
+                  font-size: 28px;
+                  margin-bottom: 30px;
+              }
+              
+              .age-section {
+                  padding: 20px 10px;
+              }
+              
+              .age-buttons {
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 15px;
+                  margin-bottom: 40px;
+              }
+              
+              .age-btn {
+                  width: 100%;
+                  max-width: 280px;
+                  font-size: 18px;
+                  padding: 20px 40px;
+              }
+              
+              .reviews-section {
+                  margin-top: 40px;
+              }
+              
+              .reviews-title {
+                  font-size: 22px;
+              }
+              
+              .reviews-grid {
+                  grid-template-columns: 1fr;
+                  gap: 12px;
+              }
+              
+              .review-card {
+                  padding: 16px;
+              }
+              
+              .trustpilot-bar {
+                  padding: 10px 20px;
+                  flex-wrap: wrap;
+                  gap: 8px;
+              }
+              
+              .hero {
+                  padding: 30px 15px 20px;
+              }
+              
+              .hero-title {
+                  font-size: 32px;
+              }
+              
+              .hero-subtitle {
+                  font-size: 16px;
+              }
+              
+              .earnings-badge {
+                  font-size: 14px;
+                  padding: 12px 20px;
+              }
+              
+              .earnings-badge strong {
+                  font-size: 20px;
+              }
+              
+              .benefits {
+                  grid-template-columns: 1fr;
+                  gap: 15px;
+                  margin: 30px 0;
+              }
+              
+              .benefit-card {
+                  padding: 24px 20px;
+              }
+              
+              .section-title {
+                  font-size: 28px;
+                  margin-bottom: 30px;
+              }
+              
+              .steps {
+                  grid-template-columns: 1fr;
+                  gap: 15px;
+              }
+              
+              .step {
+                  padding: 24px 20px;
+              }
+              
+              .cta-section {
+                  padding: 40px 15px;
+              }
+              
+              .cta-button {
+                  width: 100%;
+                  max-width: 320px;
+                  font-size: 18px;
+                  padding: 20px 40px;
+              }
+              
+              .particle {
+                  font-size: 16px;
+                  opacity: 0.3;
+              }
+              
+              .bg-animation {
+                  filter: blur(80px);
+              }
+          }
+      </style>
+  </head>
+  <body>
+      <div class="particle" style="left: 10%; animation-delay: 0s;">💰</div>
+      <div class="particle" style="left: 25%; animation-delay: 3s;">💎</div>
+      <div class="particle" style="left: 40%; animation-delay: 6s;">🎮</div>
+      <div class="particle" style="left: 55%; animation-delay: 9s;">📱</div>
+      <div class="particle" style="left: 70%; animation-delay: 12s;">💸</div>
+      <div class="particle" style="left: 85%; animation-delay: 15s;">🎯</div>
+      
+      <div class="bg-animation"></div>
+      
+      <div class="container">
+          <h1 class="logo">FREECASH</h1>
+          
+          <section class="age-section" id="ageSection">
+              <h2 class="age-question">How old are you?</h2>
+              <div class="age-buttons">
+                  <button class="age-btn under-21" id="CTA-Button-1" onclick="handleUnder21Click()">
+                      Under 21
+                  </button>
+                  <button class="age-btn over-21" id="CTA-Button-2" onclick="handleOver21Click()">
+                      21+
+                  </button>
+              </div>
+              
+              <div class="reviews-section">
+                  <h3 class="reviews-title">Recent Reviews</h3>
+                  
+                  <div class="trustpilot-bar">
+                      <span class="trust-score">TrustScore 4.8</span>
+                      <span class="trust-divider">|</span>
+                      <span class="trust-count">12,483 reviews</span>
+                      <div class="trust-stars">★★★★★</div>
+                  </div>
+                  
+                  <div class="reviews-grid">
+                      <div class="review-card">
+                          <div class="review-stars">★★★★★</div>
+                          <p class="review-quote">"Made $150 in my first week just doing surveys during my lunch break. This is legit!"</p>
+                          <p class="review-author">Mia R. • 2 days ago</p>
+                      </div>
+                      
+                      <div class="review-card">
+                          <div class="review-stars">★★★★★</div>
+                          <p class="review-quote">"Finally a site that actually pays out. Got my PayPal money within minutes."</p>
+                          <p class="review-author">Jake T. • 5 days ago</p>
+                      </div>
+                      
+                      <div class="review-card">
+                          <div class="review-stars">★★★★★</div>
+                          <p class="review-quote">"Been using this for 3 months now. Easy side income while watching TV."</p>
+                          <p class="review-author">Sarah L. • 1 week ago</p>
+                      </div>
+                      
+                      <div class="review-card">
+                          <div class="review-stars">★★★★★</div>
+                          <p class="review-quote">"The game offers pay the best. Got $50 for trying out a mobile game for a few days."</p>
+                          <p class="review-author">Marcus D. • 1 week ago</p>
+                      </div>
+                      
+                      <div class="review-card">
+                          <div class="review-stars">★★★★★</div>
+                          <p class="review-quote">"Super easy to use. I recommend it to all my friends looking for extra cash."</p>
+                          <p class="review-author">Emma K. • 2 weeks ago</p>
+                      </div>
+                      
+                      <div class="review-card">
+                          <div class="review-stars">★★★★★</div>
+                          <p class="review-quote">"Crypto withdrawals are instant. Love that I can cash out to Bitcoin!"</p>
+                          <p class="review-author">Tyler W. • 2 weeks ago</p>
+                      </div>
+                  </div>
+                  
+                  <div class="trust-badge">
+                      <p class="trust-text">Trusted by thousands worldwide</p>
+                      <div class="trustpilot">
+                          <span>⭐ Trustpilot</span>
+                          <div class="stars">★★★★★</div>
+                      </div>
+                  </div>
+              </div>
+          </section>
+          
+          <div class="main-content" id="mainContent">
+              <section class="hero">
+                  <h2 class="hero-title">
+                      Get <span class="highlight">PAID</span> for Testing<br>Apps, Games & Surveys
+                  </h2>
+                  <p class="hero-subtitle">
+                      Turn your free time into real money. No experience needed, instant payouts.
+                  </p>
+                  <div class="earnings-badge">
+                      Earn up to <strong>$2,000</strong> per week
+                  </div>
+              </section>
+              
+              <section class="benefits">
+                  <div class="benefit-card">
+                      <span class="benefit-icon">⚡</span>
+                      <h3 class="benefit-title">Instant Payouts</h3>
+                      <p class="benefit-desc">Get paid within minutes via PayPal, crypto, or gift cards</p>
+                  </div>
+                  
+                  <div class="benefit-card">
+                      <span class="benefit-icon">🎯</span>
+                      <h3 class="benefit-title">Easy Tasks</h3>
+                      <p class="benefit-desc">Simple surveys, app testing, and game challenges anyone can do</p>
+                  </div>
+                  
+                  <div class="benefit-card">
+                      <span class="benefit-icon">🔒</span>
+                      <h3 class="benefit-title">100% Secure</h3>
+                      <p class="benefit-desc">Trusted platform with verified offers and secure transactions</p>
+                  </div>
+                  
+                  <div class="benefit-card">
+                      <span class="benefit-icon">🌍</span>
+                      <h3 class="benefit-title">Global Access</h3>
+                      <p class="benefit-desc">Available worldwide with offers for every country</p>
+                  </div>
+                  
+                  <div class="benefit-card">
+                      <span class="benefit-icon">📱</span>
+                      <h3 class="benefit-title">Mobile Friendly</h3>
+                      <p class="benefit-desc">Earn anytime, anywhere from your phone or desktop</p>
+                  </div>
+              </section>
+              
+              <section class="how-it-works">
+                  <h3 class="section-title">How It Works</h3>
+                  <div class="steps">
+                      <div class="step">
+                          <div class="step-number">01</div>
+                          <h4 class="step-title">Sign Up Free</h4>
+                          <p class="step-desc">Create your account in seconds - no credit card required</p>
+                      </div>
+                      
+                      <div class="step">
+                          <div class="step-number">02</div>
+                          <h4 class="step-title">Complete Tasks</h4>
+                          <p class="step-desc">Choose from hundreds of offers, surveys, and app tests</p>
+                      </div>
+                      
+                      <div class="step">
+                          <div class="step-number">03</div>
+                          <h4 class="step-title">Get Paid</h4>
+                          <p class="step-desc">Cash out instantly to your preferred payment method</p>
+                      </div>
+                  </div>
+              </section>
+              
+              <section class="cta-section">
+                  <button class="cta-button" id="CTA-Button-3" onclick="handleCTAClick()">
+                      START EARNING NOW
+                  </button>
+                  
+                  <div class="social-proof">
+                      <div class="proof-stats">
+                          <div class="stat">
+                              <span class="stat-number">$50M+</span>
+                              <span class="stat-label">Paid Out</span>
+                          </div>
+                          <div class="stat">
+                              <span class="stat-number">5M+</span>
+                              <span class="stat-label">Members</span>
+                          </div>
+                          <div class="stat">
+                              <span class="stat-number">4.8/5</span>
+                              <span class="stat-label">Rating</span>
+                          </div>
+                      </div>
+                  </div>
+              </section>
+          </div>
+      </div>
+      
+      <script>
+          var selectedAge = '';
+          var under21RedirectUrl = 'https://www.ch6rrl8trk.com/cmp/BQBTH/4PN2D/?sub1=apple?ttclid=E_C_P_Ct4BeBchGzIDRLO3kQwFjMs9yXcY8S5HGh3q2ec-Z8J5QdZ73YK1UB_zjx1rRDboQiBHEaphCWcri2JrCL2rKY_G7OcSbvlXj7wqIEH2ACTk4iXRpdrv_uenWbK4HLEHhhedzjDyEYytzF5PF6OZRkAdt2ICmTBrwqh4eT5rYajqT3nFnKn512qr_uQVm_KiUxO0dxeWBJP9yUuVxeXyzIObxY5XgoY3VsfwAouzSyW_1tmvVdssdNEEyQbzCZPhuo2g0Q0I7gtvNTAVoakbK-WDlx877riSmB_6sqUTikbnEgR2Mi4w&iab_source=landing_page&iab_click_time=1771131030000.492&landPageShowType=1';
+          var over21RedirectUrl = 'https://www.ch6rrl8trk.com/LR9KH/72DQR3/?sub1=freecash?ttclid=E_C_P_Ct4BeBchGzIDRLO3kQwFjMs9yXcY8S5HGh3q2ec-Z8J5QdZ73YK1UB_zjx1rRDboQiBHEaphCWcri2JrCL2rKY_G7OcSbvlXj7wqIEH2ACTk4iXRpdrv_uenWbK4HLEHhhedzjDyEYytzF5PF6OZRkAdt2ICmTBrwqh4eT5rYajqT3nFnKn512qr_uQVm_KiUxO0dxeWBJP9yUuVxeXyzIObxY5XgoY3VsfwAouzSyW_1tmvVdssdNEEyQbzCZPhuo2g0Q0I7gtvNTAVoakbK-WDlx877riSmB_6sqUTikbnEgR2Mi4w&iab_source=landing_page&iab_click_time=1771131030000.492&landPageShowType=1';
+          
+          function handleUnder21Click() {
+              window.location.href = under21RedirectUrl;
+          }
+          
+          function handleOver21Click() {
+              window.location.href = over21RedirectUrl;
+          }
+          
+          function handleCTAClick() {
+              if (selectedAge === 'under21') {
+                  window.location.href = under21RedirectUrl;
+              } else {
+                  window.location.href = over21RedirectUrl;
+              }
+          }
+          
+          document.addEventListener('DOMContentLoaded', function() {
+              var particles = document.querySelectorAll('.particle');
+              particles.forEach(function(particle) {
+                  particle.addEventListener('animationiteration', function() {
+                      particle.style.left = Math.random() * 100 + '%';
+                  });
+              });
+          });
+      </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"11cc8e6d8e0a4cc0a760879c08568dec","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+  </html>
